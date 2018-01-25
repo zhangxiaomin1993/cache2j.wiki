@@ -1,5 +1,7 @@
-Welcome to the crow-cache wiki!
+Welcome to the crow-cache wiki!The follow is test demo:
+
 public class Main {
+
     public static void main(String[] args) throws Exception{
 
         Cache<String,String> cache = new CacheBuilder<>()

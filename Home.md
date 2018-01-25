@@ -1,11 +1,15 @@
 Welcome to the crow-cache wiki!
-<source lang="js">
 public class Main {
     public static void main(String[] args) throws Exception{
+
         Cache<String,String> cache = new CacheBuilder<>()
+
                 .listener(new ExpirationListener())
+
                 .monitor(MonitorType.TTL,3*1000,1*1000)
+
                 .build(new CacheLoader<Object, Object>() {
+
                     @Override
                     public String load(Object key) {
                         return key.toString() + "111";
@@ -18,4 +22,3 @@ public class Main {
         System.out.println(cache.get("java"));
     }
 }
-</source>

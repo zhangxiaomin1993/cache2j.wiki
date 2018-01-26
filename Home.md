@@ -1,5 +1,5 @@
 Welcome to the crow-cache wiki!The follow is test demo:
-
+![cache](D:\桌面\crow-cache.png)
 public class Main {
 
     public static void main(String[] args) throws Exception{

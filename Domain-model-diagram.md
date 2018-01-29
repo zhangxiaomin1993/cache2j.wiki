@@ -1,0 +1,1 @@
+![Domain model diagram](https://github.com/zhangxiaomin1993/resources/blob/master/images/crow-cache.png)

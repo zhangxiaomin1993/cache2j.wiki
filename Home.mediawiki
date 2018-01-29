@@ -2,18 +2,27 @@ Welcome to the crow-cache wiki!The follow is test demo:
 
 public class Main {
     public static void main(String[] args) throws Exception{
-        Cache<String,String> cache = new CacheBuilder<>()
+        Cache<String,Object> cache = CacheBuilder.newBuilder()
                 .listener(new ExpirationListener())
-                .monitor(MonitorType.TTL,3*1000,1*1000)
-                .build(new CacheLoader<Object, Object>() {
+                .factor(0.1)
+                .interval(1000)
+                .ttl(5000)
+                .maximum(20)
+                .monitor(MonitorType.CAP)
+                .build(new CacheLoader<String,Object>(){
+
                     @Override
-                    public String load(Object key) {
-                        return key.toString() + "111";
+                    public Object load(String key) {
+                        return key+"-aaaa";
                     }
                 });
-        //cache.put("java","java");
-        System.out.println(cache.get("java"));
-        Thread.sleep(5000);
+
+        for(int i=0;i<30;i++){
+            cache.put("key"+i,"value"+i);
+            Thread.sleep(200);
+        }
+
+        Thread.sleep(6000);
         System.out.println(cache.get("java"));
     }
 }

@@ -1,4 +1,4 @@
-`CacheBuilder`是缓存Cache实例的构造器，通过它可以设置相关属性，并利用build方法生成对象。  
+    `CacheBuilder`是缓存Cache实例的构造器，通过它可以设置相关属性，并利用build方法生成对象。  
 内部属性：
 ```
 public final class CacheBuilder<K,V>{
@@ -21,14 +21,14 @@ public final class CacheBuilder<K,V>{
 `maximum`:缓存对象的最大数量（MonitorType.CAP有效）；  
 `factor`:淘汰因子，基于容量淘汰时有效，缺省值0.2; 
 
-参数设置完成后，调用build方法创建实例：  
+    参数设置完成后，调用build方法创建实例：  
 ```
 public <K1 extends K,V1 extends V> Cache<K1,V1> build(CacheLoader<? super K1,V1> loader){
     Cache<K1,V1> cache = new Cache(this,loader);
     return cache;
 }
 ```  
-方法的入参可以指定一个`CacheLoader`,作用是当缓存对象被移除时，`cacheLoader`会自动加载缓存，实现自动更新的效果。另一个重载的方法也可以不指定：  
+    方法的入参可以指定一个`CacheLoader`,作用是当缓存对象被移除时，`cacheLoader`会自动加载缓存，实现自动更新的效果。另一个重载的方法也可以不指定：  
 ```
 public <K1 extends K,V1 extends V> Cache<K1,V1> build(){
     Cache<K1,V1> cache = new Cache(this,null);

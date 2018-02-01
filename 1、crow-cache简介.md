@@ -7,4 +7,6 @@ Welcome to the crow-cache wiki!
 5、支持缓存命中率相关统计（`cacheBuilder.stats()`）；  
 （PS：这款小框架实现较为简单，完全基于业余爱好角度开发，请勿作为商用，谢谢支持）  
 后续章节：  
-1、入门`Hello world`
+2、领域建模图  
+3、入门示例  
+4、CacheBuilder

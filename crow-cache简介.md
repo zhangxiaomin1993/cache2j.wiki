@@ -4,7 +4,7 @@ Welcome to the crow-cache wiki!
 2、支持多种类型的缓存淘汰策略，包括基于ttl（过期时间）方式和cap（容量）方式；  
 3、提供了缓存监听器供用户实现并注册（缓存被淘汰时会回调监听器的`callback`方法）；  
 4、支持缓存过期自动加载/更新机制（实现`CacheLoader`）；  
-5、支持缓存命中率相关统计（`cacheBuilder.stats()`）； 
+5、支持缓存命中率相关统计（`cacheBuilder.stats()`）；  
 （PS：这款小框架实现较为简单，完全基于业余爱好角度开发，请勿作为商用，谢谢支持）  
 后续章节：  
 1、入门`Hello world`

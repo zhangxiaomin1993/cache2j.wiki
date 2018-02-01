@@ -1,0 +1,67 @@
+`Monitor`在框架内部由一个后台的守护线程实现，基于用户的配置定时执行缓存淘汰任务，定义如下：  
+```
+/**
+ * 缓存淘汰监控器
+ */
+public interface Monitor {
+    void processMonitor();
+    void start();
+    void stop();
+    void startIfStop();
+    boolean isRunning();
+}
+```  
+当前版本框架提供了2种实现，TtlMonitor和CapMonitor，分别为基于时间策略和基于容量策略。  
+`TtlMonitor`  
+```
+@Override
+    public void processMonitor() {
+        long timeNow = System.currentTimeMillis();
+        for (CacheObject<K, V> o : delegate.values()) {
+            if (ttl <= 0) {
+                continue;
+            }
+
+            long timeIdle = timeNow - o.getInitializationTime();
+
+            if (timeIdle >= ttl) {
+                delegate.remove(o.getKey());
+
+                for (CacheListener<K, V> listener : listeners) {
+                    listener.callback(new Payload<>(o.getKey(), o.getValue(), o.getInitializationTime()));
+                }
+            }
+        }
+    }
+```  
+具体的淘汰策略是后台线程会遍历缓存对象集合，根据其initializationTime属性与currentTime做差值，然后对比ttl，过期者，被移除，并调用CacheListener的callback方法，将被移除对象的相关信息返回给上层。  
+
+`CapMonitor`  
+```
+@Override
+    public void processMonitor() {
+        int size = delegate.size();
+
+        if (size >= maximum) {
+            Map<Long, Object> sortMap = new TreeMap<>();
+            for (CacheObject<K, V> object : delegate.values()) {
+                sortMap.put(object.getLastAccessTime(), object.getKey());
+            }
+
+            Set<Long> keySet = sortMap.keySet();
+            Iterator<Long> it = keySet.iterator();
+            int count = 0;
+            int clearSize = (int) (maximum * clearFactor) + size - maximum;
+            while ((count < clearSize) && it.hasNext()) {
+                Object v = sortMap.get(it.next());
+
+                for (CacheListener<K, V> listener : listeners) {
+                    listener.callback(new Payload<>((K)v,delegate.get(v).getValue(),delegate.get(v).getInitializationTime()));
+                }
+
+                delegate.remove(v);
+                count++;
+            }
+        }
+    }
+```

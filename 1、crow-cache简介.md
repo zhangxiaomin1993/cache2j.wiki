@@ -8,5 +8,5 @@ Welcome to the crow-cache wiki!
 （PS：这款小框架实现较为简单，完全基于业余爱好角度开发，请勿作为商用，谢谢支持）  
 后续章节：  
 2、[领域建模图](https://github.com/zhangxiaomin1993/crow-cache/wiki/2%E3%80%81%E9%A2%86%E5%9F%9F%E5%BB%BA%E6%A8%A1%E5%9B%BE)  
-3、入门示例  
-4、CacheBuilder
+3、[入门示例](https://github.com/zhangxiaomin1993/crow-cache/wiki/3%E3%80%81%E5%85%A5%E9%97%A8%E7%A4%BA%E4%BE%8B)  
+4、[CacheBuilder]()

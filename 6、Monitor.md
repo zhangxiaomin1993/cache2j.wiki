@@ -65,4 +65,5 @@ public interface Monitor {
         }
     }
 ```  
-基于容量的淘汰策略具体实现是：后台线程先取出当前缓存对象集合的size，如果大于maximum值，将执行淘汰任务。根据缓存对象的lastAccessTime做排序，将“最近使用频率最低的”(maximum * clearFactor) + size - maximum个对象移除掉。例maximum值为100，factor为0.1，当前缓存集合的size为110，则此次移除任务将移除掉100*0.1+110-100，即20个缓存对象
+基于容量的淘汰策略具体实现是：后台线程先取出当前缓存对象集合的size，如果大于maximum值，将执行淘汰任务。根据缓存对象的lastAccessTime做排序，将“最近使用频率最低的”(maximum * clearFactor) + size - maximum个对象移除掉。例maximum值为100，factor为0.1，当前缓存集合的size为110，则此次移除任务将移除掉100*0.1+110-100，即20个缓存对象。  
+ps：上层业务再使用时应基于实际业务需求，合理的设置ttl、maximum、factor及interval等参数。例interval值设置的越小，缓存移除的“实时性”及“准确性”就越高，但是系统的开销也会更高。

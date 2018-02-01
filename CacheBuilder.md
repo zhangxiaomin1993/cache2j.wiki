@@ -34,4 +34,18 @@ public <K1 extends K,V1 extends V> Cache<K1,V1> build(){
     Cache<K1,V1> cache = new Cache(this,null);
     return cache;
 }
+```  
+具体示例：  
+```
+Cache<String,Object> cache = CacheBuilder.newBuilder()
+            .listener(new DefaultListener())
+            .factor(0.1)
+            .interval(1000)
+            .ttl(5000)
+            .maximum(20)
+            .monitor(MonitorType.CAP)
+            .stats()
+            .build((CacheLoader) (key)->{
+                return key;
+            });
 ```

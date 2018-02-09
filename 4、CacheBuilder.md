@@ -28,7 +28,7 @@ public <K1 extends K,V1 extends V> Cache<K1,V1> build(CacheLoader<? super K1,V1>
     return cache;
 }
 ```  
-    方法的入参可以指定一个`CacheLoader`,作用是当缓存对象被移除时，`cacheLoader`会自动加载缓存，实现自动更新的效果。另一个重载的方法也可以不指定：  
+方法的入参可以指定一个`CacheLoader`,作用是当缓存对象被移除时，`cacheLoader`会自动加载缓存，实现自动更新的效果。另一个重载的方法也可以不指定：  
 ```
 public <K1 extends K,V1 extends V> Cache<K1,V1> build(){
     Cache<K1,V1> cache = new Cache(this,null);
